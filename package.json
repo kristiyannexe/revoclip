@@ -1,0 +1,85 @@
+{
+  "name": "revoclip",
+  "version": "1.0.0",
+  "description": "Game clip recording and sharing application - Like Medal.tv",
+  "main": "electron/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kristiyannexe/revoclip.git"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vue\" \"npm run dev:electron\"",
+    "dev:vue": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "vite build && electron-builder",
+    "build:vue": "vite build"
+  },
+  "keywords": [
+    "game",
+    "recording",
+    "clips",
+    "medal",
+    "electron",
+    "vue"
+  ],
+  "author": "RevoClip",
+  "license": "MIT",
+  "dependencies": {
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.5",
+    "pinia": "^2.1.7",
+    "@supabase/supabase-js": "^2.39.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "electron-store": "^8.1.0",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "uiohook-napi": "^1.5.4",
+    "discord-rpc": "^4.0.1",
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.5.2",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "vite": "^5.0.10",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.revoclip.app",
+    "productName": "RevoClip",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico",
+      "installerHeaderIcon": "public/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RevoClip"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "kristiyannexe",
+      "repo": "revoclip",
+      "releaseType": "release"
+    }
+  }
+}
